@@ -1,37 +1,53 @@
-# EasyPark — Smart EV Charging
+# EasyPark | Smart EV Charging
 
-**Product concept | Sustainable mobility | EV charging reservation**
+**MBA product concept evolved into a runnable reservation prototype**
 
-A concept for helping electric-vehicle drivers plan charging stops by finding stations and reserving a time window before arrival.
+EasyPark demonstrates how an EV driver could find a suitable charger and reserve a charging window before arriving.
 
-## Proposed user journey
+```mermaid
+flowchart LR
+ A[Choose city &amp; connector] --> B[Choose time window]
+ B --> C[Check local availability]
+ C --> D[Reserve simulated slot]
+ D --> E[Demo confirmation code]
+ E --> F[Time-window check-in]
+ D --> G[Cancel &amp; release]
+```
 
-1. Search for nearby charging stations by location and relevant filters.
-2. Select a station, time window and charger type.
-3. Reserve a slot, complete the proposed payment step and receive a digital confirmation.
-4. Arrive at the station and verify the booking using the proposed OTP/QR mechanism.
+## Working prototype
 
-## Product vision
+- Three deliberately fictional stations in Ranchi and Bengaluru.
+- City and connector filters, selectable time and 30–120 minute reservation duration.
+- Local SQLite persistence; transactional overlap checking prevents conflicting reservations on the same charger.
+- Booking reference, displayed practice code (not a real OTP), in-window demo check-in and cancellation.
+- Sample rate and indicative maximum energy cost; no actual payment, energy measurement, location, messages or live charger access.
 
-- Show real-time slot availability and prevent conflicting reservations.
-- Support route-aware trip planning and partnerships with charging networks.
-- Explore API-based integration with automaker navigation systems.
-- Consider dynamic pricing, grid integration and personalized recommendations in future iterations.
+## Run locally
 
-## Stakeholders
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py --server.address 127.0.0.1
+```
 
-EV drivers, charging-station operators, automakers, energy providers and sustainability stakeholders.
+All stations and prices are fictional. Reservations are stored in ignored `runtime/bookings.sqlite3`. Do not use this prototype to plan actual charging stops or collect payments.
 
-## Repository contents
+## Tests
 
-[EasyPark — smart EV charging concept (PPTX)](easy%20park.pptx) contains the 20-slide MBA presentation covering the problem, concept, proposed experience, stakeholders and future opportunities.
+```bash
+python -m unittest test_booking test_easypark_app -v
+```
 
-## Current status
+Verified on 23 December 2026: both automated tests passed, including overlap rejection, adjacent-window acceptance, distinct-station availability, cancellation, wrong/out-of-window check-in rejection and successful in-window check-in. Streamlit AppTest verified reserve/cancel; the live local browser also reserved and cancelled a fictional slot.
 
-This is a product-design concept, not a live charging service. No source code, live station feeds, reservation backend, payment system, OTP/QR integration or deployed app is included. The presentation's market and savings estimates are historical illustrative research claims; they have not been independently verified here and should be updated before a business case is used.
+## Files
 
-## Next steps
+- `app.py` — interactive Streamlit interface
+- `booking.py` — slot validation, transactional booking and check-in logic
+- `test_booking.py`, `test_easypark_app.py` — automated tests
+- [Original 20-slide MBA concept deck](easy%20park.pptx) — product vision and proposed customer journey
 
-Validate customer demand, obtain network partner data access, build a reservation prototype with simulated stations, test concurrency and cancellation policies, and review security and accessibility before a real pilot.
+## Roadmap
 
-**Portfolio project by Abhishek Vishal · MBA in AI for Business Strategy.**
+Real station operator APIs, availability updates, payments, verified access codes, authentication, routing, reliability and accessibility testing. These integrations are **not** implemented. Original presentation market/savings claims are historical illustrative research and require independent verification.
+
+**Portfolio:** Abhishek Vishal • MBA (AI for Business Strategy) • [GitHub profile](https://github.com/abhishekvishal81-tech)
